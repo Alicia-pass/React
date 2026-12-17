@@ -42,7 +42,7 @@ Estas herramientas nos han permitido detectar errores antes de ejecutar el progr
 # Comparación con Java
 
 
-| Aspectos ! Proyecto en Typescript | JavaScript estándar |
+| Aspectos | Proyecto en Typescript | JavaScript estándar |
 | --- | --- | --- |
 | Interfaces (Estudiante, Asignatura) | Define las propiedades y tipos de cada una | La forma de los objetos queda implícita |
 | Unión discriminada (estadoMatricula) | "type" distingue los estados y comprueba dónde corresponde | No se puede verficar de manera estática que se acceden a los campos indicados |
