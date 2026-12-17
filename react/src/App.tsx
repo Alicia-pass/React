@@ -1,43 +1,38 @@
 import { useState } from 'react'
 import { DataTable, type Columna } from "./components/DataTable";
-
-// Crear contenido de cada fila
-interface Usuario {
-  id: string;
-  nombre: string;
-  correo: string;
-}
+import type { Estudiante } from './domain/types/estudiantes';
 
 // Escribe las columnas y comprueba los valores
-const columnas: Columna<Usuario>[] = [
+const columnas: Columna<Estudiante>[] = [
   { clave: "id", titulo: "ID" },
   { clave: "nombre", titulo: "Nombre" },
-  { clave: "correo", titulo: "Correo electrónico" },
+  { clave: "apellido", titulo: "Apellido" },
+  { clave: "correoElectronico", titulo: "Correo electrónico" },
 ];
 
 // Guarda la lista de usuarios
 export default function App() {
-  const [usuarios, setUsuarios] = useState<Usuario[]>([
-    { id: "EST-001", nombre: "Ana García", correo: "ana@example.com" },
-    { id: "EST-002", nombre: "Luis Pérez", correo: "luis@example.com" },
+  const [estudiantes, setEstudiantes] = useState<Estudiante[]>([
+    { id: "EST-001", nombre: "Ana", apellido: "García", correoElectronico: "anaGarcia@example.com" },
+    { id: "EST-002", nombre: "Luis", apellido: "Pérez", correoElectronico: "luisPerez@example.com" },
   ]);
 
   // Comprueba las filas editadas y las guarda
-  function guardarUsuario(usuarioActualizado: Usuario): void {
-      setUsuarios((actuales) =>
-        actuales.map((usuario) =>
-        usuario.id === usuarioActualizado.id ? usuarioActualizado
-        : usuario,),
+  function guardarEstudiantes(estudianteActualizado: Estudiante): void {
+      setEstudiantes((actuales) =>
+        actuales.map((estudiante) =>
+        estudiante.id === estudianteActualizado.id ? estudianteActualizado
+        : estudiante,),
       );
   }
 
   // Escribe la tabla con los datos
   return (
   <DataTable
-    datos={usuarios}
+    datos={estudiantes}
     columnas={columnas}
     claveId="id"
-    alGuardar={guardarUsuario}
+    alGuardar={guardarEstudiantes}
   />
   );
 }
